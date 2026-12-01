@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Login | Achadinhos do Miguel</title><style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6;color:#222}
+h1{font-size:26px}h2{font-size:19px;margin-top:28px}small{color:#777}
+hr{border:none;border-top:1px solid #ddd;margin:36px 0}a{color:#ee4d2d}
+code{background:#f3f3f3;padding:10px;border-radius:8px;display:block;word-break:break-all;font-size:15px}
+button{background:#ee4d2d;color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer}
+</style></head><body>
+<h1>Login concluído ✅</h1>
+<p id="msg">Copie o código abaixo e cole no programa (gerar_token_tiktok.py).</p>
+<code id="codigo">—</code><p><button onclick="copiar()">Copiar código</button></p>
+<script>
+var p = new URLSearchParams(location.search);
+var c = p.get('code');
+if (c) { document.getElementById('codigo').textContent = c; }
+else if (p.get('error')) {
+  document.getElementById('msg').textContent = 'O TikTok retornou um erro: ' + p.get('error') +
+    ' ' + (p.get('error_description') || '');
+}
+function copiar() {
+  navigator.clipboard.writeText(document.getElementById('codigo').textContent);
+  document.querySelector('button').textContent = 'Copiado!';
+}
+</script>
+</body></html>

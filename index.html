@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achadinhos do Miguel | Achadinhos</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#fff5f0; margin:0; padding:24px 16px; color:#222; }
+  .box { max-width:520px; margin:0 auto; }
+  h1 { font-size:22px; text-align:center; margin:0 0 4px; }
+  p.sub { text-align:center; color:#666; margin:0 0 20px; font-size:14px; }
+  input { width:100%; box-sizing:border-box; padding:12px; border-radius:12px; border:1px solid #ddd; font-size:16px; margin-bottom:16px; }
+  a.item { display:flex; gap:12px; align-items:center; background:#fff; border-radius:14px; padding:10px;
+           margin-bottom:10px; text-decoration:none; color:inherit; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  a.item img { width:64px; height:64px; object-fit:cover; border-radius:10px; background:#eee; }
+  .num { background:#ee4d2d; color:#fff; font-weight:700; border-radius:8px; padding:4px 8px; font-size:14px; }
+  .tit { font-size:15px; line-height:1.3; }
+  .preco { color:#ee4d2d; font-weight:700; font-size:14px; margin-top:2px; }
+  footer { text-align:center; color:#888; font-size:12px; margin-top:20px; }
+</style>
+</head>
+<body><div class="box">
+<h1>Achadinhos do Miguel</h1>
+<p class="sub">Procure pelo número que aparece no vídeo</p>
+<input id="busca" type="search" placeholder="Digite o número ou nome do produto" oninput="filtrar(this.value)">
+<div id="lista">
+<a class="item" href="https://s.shopee.com.br/5LDtdjo5ou" target="_blank" rel="nofollow sponsored" data-busca="4 cascata 400 leds 10 metros 8 funções"><div><span class="num">nº 4</span><div class="tit">Cascata 400 LEDs 10 metros 8 funções</div><div class="preco">R$ 79,62</div></div></a>
+<a class="item" href="https://s.shopee.com.br/2LaI4EQORf" target="_blank" rel="nofollow sponsored" data-busca="3 massageador de pescoço 3d com calor"><div><span class="num">nº 3</span><div class="tit">Massageador de pescoço 3D com calor</div><div class="preco">R$ 103,99</div></div></a>
+</div>
+<footer>Links de afiliado: posso receber comissão pelas compras. Preços podem mudar.</footer>
+</div>
+<script>
+function filtrar(t) {
+  t = t.toLowerCase().trim();
+  document.querySelectorAll('a.item').forEach(function (el) {
+    el.style.display = !t || el.dataset.busca.indexOf(t) !== -1 ? 'flex' : 'none';
+  });
+}
+</script>
+</body></html>
